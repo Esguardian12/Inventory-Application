@@ -26,6 +26,17 @@ async function insertCategory(id, name, description) {
     );
 }
 
+async function updateCategory(id, name, description) {
+    await pool.query(
+        "UPDATE categories SET name = $1, description = $2 WHERE id = $3",
+        [name, description, id]
+    );
+}
+
+async function deleteCategory(id) {
+    await pool.query("DELETE FROM categories WHERE id = $1", [id]);
+}
+
 // DEVELOPERS
 async function getAllDevelopers() {
     const { rows } = await pool.query("SELECT * FROM developers ORDER BY name");
@@ -43,7 +54,7 @@ async function getAllItems() {
     return rows;
 }
 
-async function getItemsById(id) {
+async function getItemById(id) {
     const { rows } = await pool.query(`
         SELECT items.*, categories.name AS category_name
         FROM items
@@ -91,6 +102,10 @@ async function updateItem(id, { title, price, stock_quantity, category_id, devel
     }
 }
 
+async function deleteItem(id) {
+    await pool.query("DELETE FROM items WHERE id = $1", [id]);
+}
+
 module.exports = {
     getAllCategories,
     getCategoryById,
@@ -103,4 +118,5 @@ module.exports = {
     getItemDevelopers,
     insertItem,
     updateItem,
+    deleteItem,
 };
