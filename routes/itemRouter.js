@@ -1,7 +1,7 @@
 const { Router } = require("express");
-const itemsController = require("../controllers/itemController");
+const itemsController = require("../controllers/itemsController");
 
-const itemRouter = Router();
+const itemsRouter = Router();
 
 itemsRouter.get("/", itemsController.itemsListGet);
 itemsRouter.get("/new", itemsController.itemCreateGet);

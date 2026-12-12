@@ -5,7 +5,7 @@ const validateCategory = [
     body("name")
         .trim()
         .notEmpty()
-        .withMessages("Category name is required")
+        .withMessage("Category name is required")
         .isLength({ max: 100 })
         .withMessage("Category name must be 100 characters or fewer."),
     body("description")
@@ -13,10 +13,11 @@ const validateCategory = [
         .trim(),
 ];
 
-exports.categoryListGet = async (req, res) => {
-    const categories = await db.getAllCategories();
-    res.render("categories/index", { title: "All Categories", categories });
+exports.categoriesListGet = async (req, res) => {
+  const categories = await db.getAllCategories();
+  res.render("categories/index", { title: "All Categories", categories });
 };
+
 
 exports.categoryDetailGet = async (req, res) => {
     const category = await db.getCategoryById(req.params.id);
@@ -47,9 +48,9 @@ exports.categoryCreatePost = [
 ];
 
 exports.categoryUpdateGet = async (req, res) => {
-    const category = await db.getCategoryById(req.params.id);
-    if (!category) return res.status(404).send("Category not found");
-    res.render("categories/form", { title: "Edit Category", category, errors: [] });
+  const category = await db.getCategoryById(req.params.id);
+  if (!category) return res.status(404).send("Category not found");
+  res.render("categories/form", { title: "Edit Category", category, errors: [] });
 };
 
 exports.categoryUpdatePost = [

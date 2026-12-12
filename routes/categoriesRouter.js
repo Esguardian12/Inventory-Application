@@ -7,7 +7,7 @@ categoriesRouter.get("/", categoriesController.categoriesListGet);
 categoriesRouter.get("/new", categoriesController.categoryCreateGet);
 categoriesRouter.post("/new", categoriesController.categoryCreatePost);
 categoriesRouter.get("/:id", categoriesController.categoryDetailGet);
-categoriesRouter.get("/:id/edit", categoriesController.categoriesUpdateGet);
+categoriesRouter.get("/:id/edit", categoriesController.categoryUpdateGet);
 categoriesRouter.post("/:id/edit", categoriesController.categoryUpdatePost);
 categoriesRouter.post("/:id/delete", categoriesController.categoryDeletePost);
 

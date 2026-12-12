@@ -2,9 +2,10 @@ const pool = require("./pool");
 
 // CATEGORIES
 async function getAllCategories() {
-    const { row } = await pool.query("SELECT * FROM categories ORDER BY name");
-    return rows;
+  const { rows } = await pool.query("SELECT * FROM categories ORDER BY name");
+  return rows;
 }
+
 
 async function getCategoryById(id) {
     const { rows } = await pool.query("SELECT * FROM categories WHERE id = $1", [id]);

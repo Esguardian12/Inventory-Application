@@ -2,7 +2,7 @@ const express = require("express");
 const path = require("node:path");
 const indexRouter = require("./routes/indexRouter");
 const categoriesRouter = require("./routes/categoriesRouter");
-const itemRouter = require("./routes/itemRouter");
+const itemsRouter = require("./routes/itemRouter");
 
 const app = express();
 
@@ -15,5 +15,5 @@ app.use("/", indexRouter);
 app.use("/categories", categoriesRouter);
 app.use("/items", itemsRouter);
 
-const Port = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Inventory app listening on port ${PORT}!`));
