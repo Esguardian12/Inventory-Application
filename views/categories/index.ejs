@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <a href="/categories/new">+ Add Category</a> | <a href="/">Home</a>
+  <ul>
+    <% categories.forEach(cat => { %>
+      <li>
+        <a href="/categories/<%= cat.id %>"><strong><%= cat.name %></strong></a>
+        <% if (cat.description) { %> - <%= cat.description %><% } %>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

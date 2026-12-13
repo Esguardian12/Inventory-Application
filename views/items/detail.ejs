@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= item.title %></h1>
+  <p><strong>Category:</strong> <a href="/categories/<%= item.category_id %>"><%= item.category_name %></a></p>
+  <p><strong>Price:</strong> $<%= item.price %></p>
+  <p><strong>Stock Quantity:</strong> <%= item.stock_quantity %></p>
+
+  <p><strong>Developers:</strong>
+    <% if (developers && developers.length > 0) { %>
+      <%= developers.map(d => d.name).join(", ") %>
+    <% } else { %>
+      None listed
+    <% } %>
+  </p>
+
+  <a href="/items/<%= item.id %>/edit">Edit Game</a>
+  <form action="/items/<%= item.id %>/delete" method="POST" style="display:inline;">
+    <button type="submit" onclick="return confirm('Delete this game?');">Delete Game</button>
+  </form>
+  <br><br>
+  <a href="/items">Back to All Games</a>
+</body>
+</html>

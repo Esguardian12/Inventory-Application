@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <a href="/items/new">+ Add Game</a> | <a href="/">Home</a>
+  <ul>
+    <% items.forEach(item => { %>
+      <li>
+        <a href="/items/<%= item.id %>"><strong><%= item.title %></strong></a>
+        (<%= item.category_name %>) — $<%= item.price %> | Stock: <%= item.stock_quantity %>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

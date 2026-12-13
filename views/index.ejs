@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <nav>
+    <a href="/categories">View All Categories</a> |
+    <a href="/items">View All Games</a> |
+    <a href="/categories/new">+ Add Category</a> |
+    <a href="/items/new">+ Add Game</a>
+  </nav>
+
+  <h2>Categories (<%= categories.length %>)</h2>
+  <ul>
+    <% categories.forEach(cat => { %>
+      <li><a href="/categories/<%= cat.id %>"><%= cat.name %></a></li>
+    <% }) %>
+  </ul>
+
+  <h2>Games in Stock (<%= items.length %>)</h2>
+  <ul>
+    <% items.forEach(item => { %>
+      <li>
+        <a href="/items/<%= item.id %>"><%= item.title %></a>
+        — $<%= item.price %> (<%= item.stock_quantity %> in stock)
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>
