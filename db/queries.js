@@ -65,14 +65,14 @@ async function getItemById(id) {
         return rows[0];
 }
 
-async function getItemDevelopers(ItemId) {
-    const { rows } = await pool.query(`
-        SELECT developers.*
-        FROM developers
-        JOIN item_developers ON developers.id = item_developers.developers_id
-        WHERE item_developers.item_id = $1
-        `, [itemId]);
-        return rows;
+async function getItemDevelopers(itemId) {
+  const { rows } = await pool.query(`
+    SELECT developers.*
+    FROM developers
+    JOIN item_developers ON developers.id = item_developers.developer_id
+    WHERE item_developers.item_id = $1
+  `, [itemId]);
+  return rows;
 }
 
 async function insertItem({ title, price, stock_quantity, category_id, developersIds }) {

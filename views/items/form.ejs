@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+
+  <% if (errors && errors.length > 0) { %>
+    <ul>
+      <% errors.forEach(err => { %>
+        <li><%= err.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form action="<%= item && item.id ? `/items/${item.id}/edit` : '/items/new' %>" method="POST">
+    <div>
+      <label for="title">Game Title:</label>
+      <input type="text" id="title" name="title" value="<%= item ? item.title : '' %>" required>
+    </div>
+
+    <div>
+      <label for="price">Price ($):</label>
+      <input type="number" step="0.01" id="price" name="price" value="<%= item ? item.price : '' %>" required>
+    </div>
+
+    <div>
+      <label for="stock_quantity">Stock Quantity:</label>
+      <input type="number" id="stock_quantity" name="stock_quantity" value="<%= item ? item.stock_quantity : '' %>" required>
+    </div>
+
+    <div>
+      <label for="category_id">Category:</label>
+      <select id="category_id" name="category_id" required>
+        <% categories.forEach(cat => { %>
+          <option value="<%= cat.id %>" <%= item && Number(item.category_id) === cat.id ? 'selected' : '' %>>
+            <%= cat.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Developers:</legend>
+      <% developers.forEach(dev => { %>
+        <label>
+          <input
+            type="checkbox"
+            name="developerIds"
+            value="<%= dev.id %>"
+            <%= selectedDeveloperIds.includes(dev.id) ? 'checked' : '' %>
+          >
+          <%= dev.name %>
+        </label>
+      <% }) %>
+    </fieldset>
+
+    <button type="submit">Save Game</button>
+  </form>
+
+  <a href="/items">Back to Games</a>
+</body>
+</html>
