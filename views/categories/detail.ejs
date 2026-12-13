@@ -14,6 +14,7 @@
 
   <a href="/categories/<%= category.id %>/edit">Edit Category</a>
   <form action="/categories/<%= category.id %>/delete" method="POST" style="display:inline;">
+    <input type="password" name="adminPassword" placeholder="Admin password" required>
     <button type="submit" onclick="return confirm('Delete this category?');">Delete Category</button>
   </form>
 

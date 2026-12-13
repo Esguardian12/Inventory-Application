@@ -18,8 +18,13 @@
     <% } %>
   </p>
 
+  <% if (locals.error) { %>
+    <p style="color: red;"><strong><%= error %></strong></p>
+  <% } %>
+
   <a href="/items/<%= item.id %>/edit">Edit Game</a>
   <form action="/items/<%= item.id %>/delete" method="POST" style="display:inline;">
+    <input type="password" name="adminPassword" placeholder="Admin password" required>
     <button type="submit" onclick="return confirm('Delete this game?');">Delete Game</button>
   </form>
   <br><br>

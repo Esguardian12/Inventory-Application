@@ -22,6 +22,13 @@
     <label for="description">Description:</label>
     <textarea id="description" name="description"><%= category ? category.description : '' %></textarea>
 
+    <% if (category && category.id) { %>
+      <div>
+        <label for="adminPassword">Admin Password:</label>
+        <input type="password" id="adminPassword" name="adminPassword" required>
+      </div>
+    <% } %>
+
     <button type="submit">Save Category</button>
   </form>
 
